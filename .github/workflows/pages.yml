@@ -25,11 +25,11 @@ jobs:
           unzip -q pwa.zip -d site
           rm -f site/zynova-pwa-4.1.1.zip
           test -f site/index.html
-      - name: Enable Pages (best effort)
+      - name: Enable Pages
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          curl -sS -X POST -H "Authorization: Bearer ${GH_TOKEN}" -H "Accept: application/vnd.github+json" https://api.github.com/repos/${GITHUB_REPOSITORY}/pages -d '{"source":{"branch":"gh-pages","path":"/"}}' || true
+          curl -sS -o site/pages-status.json -X POST -H "Authorization: Bearer ${GH_TOKEN}" -H "Accept: application/vnd.github+json" https://api.github.com/repos/${GITHUB_REPOSITORY}/pages -d '{"source":{"branch":"gh-pages","path":"/"}}' || true
       - name: Publish to gh-pages
         env:
           GH_TOKEN: ${{ github.token }}
